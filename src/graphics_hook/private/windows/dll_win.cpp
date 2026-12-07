@@ -14,7 +14,7 @@
 #include <string>
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
-#include "SDL.h"
+#include <SDL3/SDL.h>
 
 static HANDLE capture_thread = NULL;
 static CommonHandlePtr_t dup_hook_mutex{ NULL };
@@ -247,7 +247,7 @@ BOOL WINAPI DllMain(_In_ HINSTANCE hinstDLL, _In_ DWORD fdwReason, _In_ LPVOID l
         if (!init_mutexes()) {
         	return false;
         }
-        if ((SDL_Init(SDL_INIT_VIDEO) < 0)) {
+        if (!SDL_Init(SDL_INIT_VIDEO)) {
             return false;
         }
         /* this prevents the library from being automatically unloaded

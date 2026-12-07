@@ -5,8 +5,8 @@
 #include <windows_helper.h>
 #include <LoggerHelper.h>
 #include <Windows.h>
-#include <SDL_keycode.h>
-#include <SDL2/SDL.h>
+#include <SDL3/SDL_keycode.h>
+#include <SDL3/SDL.h>
 #include <windows/sdl_helper_win.h>
 #include <detours.h>
 #include <queue>
@@ -72,7 +72,7 @@ static LRESULT CALLBACK hook_callback(int code, WPARAM wParam, LPARAM lParam)
     case WM_SYSKEYDOWN:
     case WM_KEYDOWN:
         SDL_Scancode scanCode = WindowsScanCodeToSDLScanCode(msg.lParam, msg.wParam);
-        SDL_Keycode keyCode = SDL_GetKeyFromScancode(scanCode);
+        SDL_Keycode keyCode = SDL_GetKeyFromScancode(scanCode, SDL_KMOD_NONE, false);
         auto oldExpectList = HotKeyState.ExpectList;
         HotKeyList_t& list = *HotKeyState.ExpectList;
         for (auto node : list) {
@@ -137,7 +137,7 @@ static LRESULT CALLBACK HookWindowProc(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
     case WM_SYSKEYDOWN:
     case WM_KEYDOWN:
         SDL_Scancode scanCode = WindowsScanCodeToSDLScanCode(lParam, wParam);
-        SDL_Keycode keyCode = SDL_GetKeyFromScancode(scanCode);
+        SDL_Keycode keyCode = SDL_GetKeyFromScancode(scanCode, SDL_KMOD_NONE, false);
         auto oldExpectList = HotKeyState.ExpectList;
         HotKeyList_t& list = *HotKeyState.ExpectList;
         for (auto node : list) {

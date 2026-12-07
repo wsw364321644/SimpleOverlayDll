@@ -1,7 +1,7 @@
 #pragma once
 #include <simple_os_defs.h>
 #include <imgui.h>
-#include <SDL2/SDL.h>
+#include <SDL3/SDL.h>
 
 bool init_overlay_ui(HWND);
 void get_font_tex_data_RGBA32(unsigned char** out_pixels, int* out_width, int* out_height, int* out_bytes_per_pixel);

@@ -97,7 +97,7 @@ void overlay_ui_new_frame()
             pwinInfo->Info->width = winSize.x;
             pwinInfo->Info->height = winSize.y;
             window_event_t winEvent;
-            winEvent.event = SDL_WindowEventID::SDL_WINDOWEVENT_RESIZED;
+            winEvent.event = SDL_EVENT_WINDOW_RESIZED;
             winEvent.data.win_size.height = pwinInfo->Info->height;
             winEvent.data.win_size.width = pwinInfo->Info->width;
             on_window_event(pwinInfo->Id, winEvent);
@@ -107,7 +107,7 @@ void overlay_ui_new_frame()
             pwinInfo->Info->x = winPos.x;
             pwinInfo->Info->y = winPos.y;
             window_event_t winEvent;
-            winEvent.event = SDL_WindowEventID::SDL_WINDOWEVENT_MOVED;
+            winEvent.event = SDL_EVENT_WINDOW_MOVED;
             winEvent.data.win_move.x = pwinInfo->Info->x;
             winEvent.data.win_move.y = pwinInfo->Info->y;
             on_window_event(pwinInfo->Id, winEvent);
@@ -132,7 +132,7 @@ void overlay_ui_new_frame()
             if (!pwinInfo->bPreFocused) {
                 pwinInfo->bPreFocused = true;
                 window_event_t winEvent;
-                winEvent.event = SDL_WindowEventID::SDL_WINDOWEVENT_ENTER;
+                winEvent.event = SDL_EVENT_WINDOW_MOUSE_ENTER;
                 winEvent.data.mouse_motion.x = mouseXInWindow;
                 winEvent.data.mouse_motion.y = mouseYInWindow;
                 on_window_event(pwinInfo->Id, winEvent);
@@ -157,13 +157,13 @@ void overlay_ui_new_frame()
             if (memcmp(&io.MousePos, &lastMousePos,sizeof(ImVec2))!=0) {
                 if (lastMousePos.x == -FLT_MAX || lastMousePos.y == -FLT_MAX) {
                     window_event_t winEvent;
-                    winEvent.event = SDL_WindowEventID::SDL_WINDOWEVENT_ENTER;
+                    winEvent.event = SDL_EVENT_WINDOW_MOUSE_ENTER;
                     winEvent.data.mouse_motion.x = mouseXInWindow;
                     winEvent.data.mouse_motion.y = mouseYInWindow;
                     on_window_event(pwinInfo->Id, winEvent);
                 }else if (io.MousePos.x == -FLT_MAX || io.MousePos.y == -FLT_MAX) {
                     window_event_t winEvent;
-                    winEvent.event = SDL_WindowEventID::SDL_WINDOWEVENT_LEAVE;
+                    winEvent.event = SDL_EVENT_WINDOW_MOUSE_LEAVE;
                     on_window_event(pwinInfo->Id, winEvent);
                 }
                 else {
@@ -178,12 +178,12 @@ void overlay_ui_new_frame()
             for (ImGuiKey key = ImGuiKey_NamedKey_BEGIN; key < ImGuiKey_COUNT; key = (ImGuiKey)(key + 1)) {
                 if (ImGui::IsKeyPressed(key, false)) {
                     if (imgui_key_to_sdl_scancode(key) == SDL_Scancode::SDL_SCANCODE_UNKNOWN) { continue; }
-                    SDL_Keycode keyCode = SDL_GetKeyFromScancode(imgui_key_to_sdl_scancode(key));
+                    SDL_Keycode keyCode = SDL_GetKeyFromScancode(imgui_key_to_sdl_scancode(key), SDL_KMOD_NONE, false);
                     on_keyboard_event(pwinInfo->Id, keyboard_event_t{ EPressedState::Down,keyCode });
                 }
                 else if (ImGui::IsKeyReleased(key)) {
                     if (imgui_key_to_sdl_scancode(key) == SDL_Scancode::SDL_SCANCODE_UNKNOWN) { continue; }
-                    SDL_Keycode keyCode = SDL_GetKeyFromScancode(imgui_key_to_sdl_scancode(key));
+                    SDL_Keycode keyCode = SDL_GetKeyFromScancode(imgui_key_to_sdl_scancode(key), SDL_KMOD_NONE, false);
                     on_keyboard_event(pwinInfo->Id, keyboard_event_t{ EPressedState::Up,keyCode });
                 }
             }
@@ -218,7 +218,7 @@ void overlay_ui_new_frame()
             if (pwinInfo->bPreFocused) {
                 pwinInfo->bPreFocused = false;
                 window_event_t winEvent;
-                winEvent.event = SDL_WindowEventID::SDL_WINDOWEVENT_LEAVE;
+                winEvent.event = SDL_EVENT_WINDOW_MOUSE_LEAVE;
                 on_window_event(pwinInfo->Id, winEvent);
             }
         }

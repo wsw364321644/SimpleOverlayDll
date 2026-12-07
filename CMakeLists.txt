@@ -77,9 +77,7 @@ include(ProgramImport)
 
 ImportProject(Detours ${SSH} TAG main)
 ImportProject(libuv STATIC_CRT ${SSH} TAG v1.52.1)
-ImportProject(SDL2 STATIC_CRT ${SSH} TAG release-2.32.10)
-
-# ImportProject(GLEW STATIC_CRT URL https://github.com/nigels-com/glew/releases/download/glew-2.2.0/glew-2.2.0.zip) # 2.2.0
+ImportProject(SDL3 STATIC_CRT ${SSH} TAG release-3.4.20)
 ImportProject(imgui STATIC_CRT ${SSH} TAG v1.93.0)
 
 # find_package(GLEW REQUIRED)
